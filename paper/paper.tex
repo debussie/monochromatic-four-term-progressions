@@ -1,0 +1,423 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{researchdesk}
+\usepackage[unicode]{hyperref}
+% Use scalable Computer Modern shapes at all script sizes.
+\DeclareFontShape{OMS}{cmsy}{m}{n}{<->cmsy10}{}
+\DeclareFontShape{OML}{cmm}{m}{it}{<-9>cmmi8<9->cmmi10}{}
+\DeclareMathSizes{10.95}{10.95}{8}{6}
+\DeclareMathSizes{10}{10}{8}{6}
+\title{A lower bound for monochromatic four-term\\progressions in two-colored intervals}
+\author{Kenny Choi}
+\RDBylineNote{Independent researcher}
+\RDKind{Preprint}
+\RDVersion{v1.0}
+\RDShortTitle{Monochromatic four-term progressions}
+\hypersetup{pdftitle={A lower bound for monochromatic four-term progressions in two-colored intervals},
+pdfauthor={Kenny Choi},pdfsubject={Preprint v1.0. A computer-assisted lower bound for the four-term case of Erdos problem 1186.},
+pdfkeywords={arithmetic progressions, Ramsey theory, two-colorings, combinatorics}}
+\newcommand{\Hset}{\mathcal H}
+\newcommand{\Iset}{\mathcal I}
+\newcommand{\one}{\mathrm{1}}
+\newcommand{\kk}{\mathcal K}
+\newcommand{\floor}[1]{\left\lfloor#1\right\rfloor}
+\newcommand{\word}[1]{{\small\sffamily #1}}
+\newcommand{\phit}[1]{\fcolorbox{RDRule}{RDTint}{\makebox[10pt]{\strut $#1$}}}
+\newcommand{\refitem}[2]{\par\noindent\hangindent=25pt\hangafter=1\makebox[25pt][l]{\textbf{[#1]}}#2\par}
+\newcommand{\src}[1]{\textcolor{RDTeal}{\textbf{[#1]}}}
+\newcommand{\parthead}[1]{\subsection*{#1}}
+\setlength{\abovedisplayskip}{6pt plus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt}
+\begin{document}
+\maketitle
+\begin{abstract}
+How few monochromatic four-term arithmetic progressions can a two-coloring of an interval contain?
+Lower bounds obtained by treating groups of steps separately allow incompatible colors at shared positions.
+We minimize a weighted cost over one coloring of a short interval, then require the same colors on selected subprogressions of strides five and seven. This raises the lower bound for the limit inferior of the minimum count divided by $n^2$ from $0.00577784$ to $0.00635232$. An exact integration of the error in a quadratic estimate raises it further to $0.00635357$. The proof is computer-assisted and concerns length four.
+\end{abstract}
+
+\section{The bound and where it comes from}
+Write $[n]=\{1,\ldots,n\}$. For a coloring $s:[n]\to\{-1,1\}$, count each integer pair $(a,d)$ with $a,d\ge1$ and $a+3d\le n$ once if all four colors $s_{a+id}$, $0\le i\le3$, agree. Let $T(s)$ be the count and $A(n;4)$ its minimum. Erdős asked for bounds at general length \src{1}. We study the coefficient at a single length.
+\begin{RDHighlight}
+\textbf{Theorem 1.} For two colors on an interval,
+\[
+ \delta_4:=\liminf_{n\to\infty}\frac{A(n;4)}{n^2}
+ \ \ge\ 0.006353578801739\ >\ \frac1{158}.
+\]
+The consistency argument alone, with the error allowance of \src{4}, gives
+$\delta_4\ge 0.006352329602746$.
+\end{RDHighlight}
+
+The proof keeps the three matching weights of elcontemplador \src{4}. They separate the count into a nonnegative local cost and a quadratic term. The main change concerns which local costs must be minimized together. A coloring that minimizes one cost can make another expensive. Giving both costs the same variables recovers part of this loss.
+
+\begin{RDTable}
+\begin{tabular}{@{\hspace{5pt}}lr@{\hspace{5pt}}}
+\RDTableHead\textbf{Change to the calculation of \src{4}} & \textbf{Increase in the lower estimate}\\ \hline
+One word for all ordinary steps on short chains & $0.000254971485440$\\
+Shared colors on selected multiples of the step & $0.000319515196978$\\
+Integration of the quadratic error & $0.000001249198993$\\ \hline
+\end{tabular}
+\end{RDTable}
+Each increment is rounded down separately. The first two account for over $99\%$ of the increase. The table describes improvements to a bound. The value of $\delta_4$ and the dependence on a growing length remain undetermined.
+
+\parthead{Relation to previous work}
+Dano \src{2} used a sign identity and a matrix bound modulo six, and also minimized weighted counts on finite windows. Rosa \src{3} grouped steps in triples. Helguera \src{5} groups steps by their prime factors in a packing argument. In particular, color consistency has precedents. The template inequalities of tunaovul \src{6} use all the four-term windows in a common sign pattern and give a reported bound of about $0.0047458$.
+
+Here the starting point is the sixteen-step decomposition with signed transfers of \src{4}. We keep the matching functions fixed, solve the short chains together with selected multiples, and retain the transfer bound on long chains. Section 9 gives the numerical checks.
+
+\newpage
+\section{Why one coloring costs more}
+
+\parthead{Six pairs on a progression}
+Fix a progression of normalized step $t=d/n$ and write its four signs in order as $a,b,c,d'$.
+Following the matching decomposition of \src{4}, put
+\begin{align}
+ Q&=A(t)(ab+cd')+B(t)(ac+bd')+C(t)(ad'+bc),\label{eq:q}\\
+ R&=4\cdot\one_{\{a=b=c=d'\}}-Q .\label{eq:r}
+\end{align}
+The three functions use the rows of \word{channels} in the public weights file \src{4}, divided by $10^4$. Interpolate linearly at $j/96$ for $0\le j\le32$ and extend constantly to the right. At every knot, and therefore throughout each segment,
+\[
+ 0\le A,B,C\le 1,\qquad 2\max(A,B,C)\le A+B+C\le 2.
+\]
+The input check verifies these integer inequalities. For equal signs $R=4-2(A+B+C)$. A single minority sign gives zero. If the pairs of the first matching each agree while the two pairs differ from each other, $R=2(B+C-A)$. The other two balanced patterns permute this formula. Thus $0\le R\le4$ and $4T=\sum R+\sum Q$.
+
+\parthead{A sixteen-position obstruction}
+Take a word on positions $0,\ldots,15$. Let $X$ sum $R$ over all internal progressions of steps $1,2,3,4$, evaluating the functions at the step divided by 16. Let $Y$ be the cost at step 5. Only the positions $0,5,10,15$ enter $Y$.
+
+\begin{center}
+\begin{minipage}[c]{.32\linewidth}
+\centering
+\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.30}
+\begin{tabular}{cccc}
+\phit{+}&$-$&$+$&$+$\\
+$-$&\phit{+}&$+$&$+$\\
+$-$&$-$&\phit{-}&$+$\\
+$-$&$-$&$+$&\phit{-}
+\end{tabular}
+\end{minipage}\hfill
+\begin{minipage}[c]{.64\linewidth}
+\textbf{A joint minimizer.} Read the signs by rows. The rows have step 1 and the columns step 4. The boxed diagonal has step 5. The word minimizes $X$, but its diagonal has pattern $++--$, which costs $0.6350$. Forcing the diagonal to cost zero raises $X$ by more than this.
+\end{minipage}
+\end{center}
+
+\begin{RDTable}
+\begin{tabular}{lrrr}
+\RDTableHead\textbf{Objective} & \textbf{Minimum} & \textbf{Minimizers with first sign $+$} & \textbf{Units}\\ \hline
+$X$ & $47442$ & $2$ & $10^{-4}$\\
+$Y$ & $0$ & $16384$ & $10^{-4}$\\
+$X+Y$ & $53792$ & $1$ & $10^{-4}$\\
+$X$ subject to $Y=0$ & $56392$ & $4$ & $10^{-4}$\\ \hline
+\end{tabular}
+\end{RDTable}
+The table follows by fixing the first sign and summing \eqref{eq:r} for each of $2^{15}$ words, as in \word{example.py}. Hence $\min(X+Y)-\min X-\min Y=0.6350$. For the displayed word, the diagonal pairs in the first matching agree. The knot at $30/96$ gives $2(3349+3349-3523)/10^4=0.6350$.
+
+\parthead{The general inequality}
+For a finite set of words and cost functions $X_j$ on it,
+\[
+ \min_w\sum_j X_j(w)\ \ge\ \sum_j\min_w X_j(w).
+\]
+Equality requires a common minimizer, since every individual excess is nonnegative. A strict gap at one parameter does not by itself improve a limiting density. We need to use compatible groups on a positive density of steps and control every boundary.
+
+\newpage
+\section{Assigning steps without overlap}
+
+\parthead{Base steps and their partners}
+Set
+\[
+ \Hset=\{2^a3^b:0\le a,b\le3\},\qquad
+ \mathcal B=\{q\ge1:v_2(q)\equiv v_3(q)\equiv0\pmod4\}.
+\]
+Every positive step has a unique expression $qh$ with $q\in\mathcal B$ and $h\in\Hset$. Take the two valuations modulo four to find $h$. Thus we may first group the steps by $q$, as in \src{4}. We now join some of these groups.
+
+Put $\Iset=[1/48,1/15]$. For each $q\in\mathcal B$ with $q/n\in\Iset$, take the group of $5q$ as well. Take the group of $7q$ precisely when $5\not\mid q$. Remove each partner from the list of separate bases. A partner remains a base in $\mathcal B$, since 5 and 7 are coprime to 6.
+
+\textbf{Lemma 2.} Every step is assigned once. The local steps at each retained base form one of the lists
+\[
+ \kk_1=\Hset,\qquad \kk_5=\Hset\cup5\Hset,\qquad
+ \kk_7=\Hset\cup5\Hset\cup7\Hset .
+\]
+\textit{Proof.} A partner cannot be a joining base since $5/48>1/15$. Multiplication by either prime is injective. A collision $5q=7q'$ would give $5\mid q'$, which prevents $q'$ from receiving $7q'$. Combining this with uniqueness of $qh$ proves the assertion. Groups with no admissible starts contribute zero. \hfill$\square$
+
+For example, without the divisibility restriction the two bases 5 and 7 would both claim step 35 at $n=106$. The progression starting at 1 would be counted twice. Under our rule the chain of step 7 receives the group of 35, whereas the chain of step 5 receives the group of 25 alone as a partner.
+
+\parthead{A finite chain inequality}
+For each retained $q$ read the signs of $[n]$ in each residue class modulo $q$ in increasing order. These words are the $q$-chains. Write $t=q/n$, $k=\lfloor 1/t\rfloor$ and $r=n-kq$. Exactly $r$ chains have length $k+1$ and $q-r$ have length $k$. Within such a chain use all four-term progressions of steps $h\in\kk_m$, at weights evaluated at $ht$. A step $5h$ reads the same four letters as step $h$ on a $5q$-chain. Its starts, including the last admissible one, have not changed. Indeed, writing $x_+=\max(x,0)$,
+\[
+ (q-r)(k-3h)_+ +r(k+1-3h)_+=(n-3hq)_+ .
+\]
+
+Write $J_{m,l}(t)$ for the least total residual $R$ in a length-$l$ word for list $\kk_m$. For any nonnegative lower bounds $j_{m,l}(t)\le J_{m,l}(t)$, the residual at $q$, divided by $n$, is at least
+\begin{equation}
+ F_m(t)=((k+1)t-1)j_{m,k}(t)+(1-kt)j_{m,k+1}(t).
+ \label{eq:chain}
+\end{equation}
+Both coefficients are nonnegative. An absent length has coefficient zero. Take $F_m=0$ above $1/3$. For $0<t\le1/4096$ only list 1 occurs. Use disjoint pieces of length 700 in each chain. Fewer than $700q$ letters are left over, so at least $n/700-q$ pieces contribute. Drop every other nonnegative residual and replace \eqref{eq:chain} there by
+\[
+ F_1(t)=(1/700-t)j_{1,700}(t).
+\]
+Let $F(q,n)$ denote the value just assigned and put it equal to zero for removed partners. Then every coloring satisfies
+\begin{equation}
+ \frac{1}{n^2}\sum R \ \ge\ \frac1n\sum_{\substack{q\in\mathcal B\\q\le n/3}} F(q,n).
+ \label{eq:finite}
+\end{equation}
+One may still minimize the costs for different retained bases separately. This gives a lower bound even when their preferred signs disagree. The agreement imposed within a joined group is what strengthens it.
+
+\newpage
+\section{Computing lower bounds for words}
+
+\parthead{Signed prices on long words}
+For list 1 use the following relaxation of \src{4}. For each $b\in\{1,3,9,27\}$ the group of stride $g=b$ takes steps $b,2b,4b$, and the group $g=2b$ takes step $8b$. These eight groups partition the sixteen steps. Each group reads the word in residue classes modulo its stride. Call the resulting sequences lanes.
+
+A price is a function $Z$ of $p$ letters and a choice of two available strides $g$ and $eg$. Use $(e,p)$ in $\{(2,4),(2,7),(3,4),(3,5)\}$. Add $Z$ on strings of spacing $e$ in the $g$-lanes and subtract it on consecutive strings in the $eg$-lanes. In particular the first and last letters have separation at most 12 in either lane.
+
+\textbf{Lemma 3.} The price adjustments sum to zero on every word of every length, including the length-700 pieces of Section 3.
+
+\textit{Proof.} Number the word from zero. In either group the terms are indexed by
+\[
+ 0\le u\le l-1-(p-1)eg,\qquad
+ (w_u,w_{u+eg},\ldots,w_{u+(p-1)eg}).
+\]
+Dividing $u$ by $g$ gives the lane and offset on the positive side. Dividing by $eg$ gives them on the negative side. Both correspondences are bijective and read the same ordered letters. This includes equality at the upper endpoint. For pieces, apply the rule after cutting, with both copies confined to the same piece. \hfill$\square$
+
+At an endpoint $t=a/b$ use the corresponding row in \word{transfers.json}, with zero for missing entries. Each record $(g,e,p,z)$ uses $z_v/10^4$, where bit $j-1$ of $v$ indicates disagreement between the last sign and the sign $j$ places before it in the string. Any such prices are valid. Their quality affects the bound.
+
+Let $L_g(u)$ be the minimum adjusted cost on one lane of length $u$. For $l=g a_g+r_g$ with $0\le r_g<g$, Lemma 3 and separate minimization give
+\begin{equation}
+ J_{1,l}(t)\ge\sum_g\big[(g-r_g)L_g(a_g)+r_gL_g(a_g+1)\big].
+ \label{eq:relax}
+\end{equation}
+Take the larger of this sum and its counterpart with all prices zero. The latter is nonnegative.
+
+\parthead{Exact minimization on short words}
+Up to length 62 for list 1 and throughout the joined band (lengths at most 48), we require a common word for all the steps. No prices are used in this search. For a local step $h$ with $3h<l$, let $d$ be its largest divisor at most four and give it to stride $h/d$. Its spacing in the lane is then $d$. Thus, in both computations, every charge needs at most twelve previous letters.
+
+For either lane problem a dynamic program may discard earlier letters. When appending a sign, pay for precisely the terms completed by that sign. Induction on the number of letters shows that keeping the cheapest prefix for each available history retains the optimum. For \eqref{eq:relax} this suffices. For the common word we use conditional lane optima to obtain a lower bound after each choice, as described in Section 5.
+
+\parthead{Where relaxation ends}
+For illustration, the step-5 diagonal in Section 2 is a lane of stride 5. Its single progression of relative step 1 can attain zero if the other steps are ignored. Equation \eqref{eq:relax} illustrates why a sum of isolated minima can miss a positive cost. The short-word search allows those isolated choices only until an actual letter is fixed. Thereafter every lane containing its position has to accept that letter.
+
+\newpage
+\section{From a search tree to an integral}
+
+\parthead{Pruning with a proof}
+On a fixed lane of length $L$, after $u$ letters with history $s$, let $f(u,s)$ be the minimum remaining charge. If appending $b$ completes charge $c(u,s,b)$ and produces history $s_b$, then
+\[
+ f(L,s)=0,\qquad f(u,s)=\min_{b=\pm1}\{c(u,s,b)+f(u+1,s_b)\}.
+\]
+The history is exactly the available suffix up to the required span. Before any letters exist its only state is empty. No incomplete window is charged.
+
+\textbf{Lemma 4.} Begin with the sum of $f(0,\emptyset)$ over all lanes. When assigning a letter to the common word, add in each affected lane the quantity
+\[
+ c(u,s,b)+f(u+1,s_b)-f(u,s).
+\]
+The running sum is a lower bound on every completion and equals the word cost at a leaf.
+
+\textit{Proof.} Each added term is nonnegative by the recurrence. At a leaf the differences telescope, leaving precisely the completed charges in each lane. Each progression belongs to one lane of one group. This proves both claims. \hfill$\square$
+
+We search the letters in order, discarding a branch only when this bound reaches the best complete cost found so far. Global sign inversion permits fixing the first letter. Initially the upper bound is infinite. A finite tree with this rule returns the exact minimum. One implementation uses literal histories. The other reads the word backwards and records letters relative to the first fixed sign of a suffix. Both compute the initial bounds afresh.
+
+\parthead{Interpolating endpoint bounds}
+Start the list-1 mesh with $0$, $1/4096$ and $j/(96h)$ for $0\le j\le32$, $h\in\Hset$. Set $l=3$. While $l<4096$, insert $1/l$ and then replace $l$ by $l+\max(1,\lfloor l/24\rfloor)$. Bisect once each cell whose left endpoint is at least $1/55$. This is the mesh of \src{4}. Write $E$ for this mesh. For list 5 take $E\cup (E/5)$. For list 7 also include $E/7$. Restrict to $\Iset$ and add $1/l$ for $15\le l\le48$.
+
+\textbf{Lemma 5.} On a mesh cell $[a,b]$, the chord between any two valid endpoint lower bounds for the same $m,l$ is a lower bound on $J_{m,l}$.
+
+\textit{Proof.} Every original word cost is affine throughout the cell since each active weight is affine there. The pointwise minimum is concave. Its endpoint chord lies below it, and lowering the endpoints can only lower that chord. The prices need not vary continuously since the argument concerns the original word costs. \hfill$\square$
+
+Use these chords for $j_{m,l}$. To integrate \eqref{eq:chain}, split further at all changes of $k$ and at the band boundaries, keeping the original chord. On a subinterval of width $w$, the integral of a product of two affine functions with endpoint pairs $(a,b)$ and $(c,d)$ is
+\[
+ \frac{w}{6}\big[a(2c+d)+b(c+2d)\big].
+\]
+The other implementation integrates these quadratics by Simpson's rule with rational arithmetic.
+
+\newpage
+\section{The residual contribution}
+
+\parthead{Counting bases at their own scale}
+Write $F(q,n)=f_r(t)$ for $r=q\bmod35$, $t=q/n$. On $\Iset$ the seven residues divisible by 5 use $F_5$, the other 28 use $F_7$. Elsewhere use $F_1$, setting it to zero if $5\mid r$ and $t/5\in\Iset$, or if $7\mid r$, $5\not\mid r$ and $t/7\in\Iset$. The removal rates $1/5$ and $4/35$ apply at the partner's scale even in the overlap.
+
+\textbf{Lemma 6.} For each $r\bmod35$ the bases in that residue class have density $9/(25\cdot35)$. For any bounded, piecewise continuous $f$ on $[0,1/3]$ with finitely many pieces,
+\[
+ \frac1n\sum_{\substack{q\in\mathcal B,\ q\le n/3\\q\equiv r\bmod35}} f(q/n)
+ \ \longrightarrow\ \frac{9}{875}\int_0^{1/3} f(t)\,dt .
+\]
+
+\textit{Proof.} Write $q=16^a81^b u$ uniquely with $a,b\ge0$ and $\gcd(u,6)=1$. For fixed $a,b$ the residue condition on $u$ selects two classes modulo 210, since $16^a81^b$ is invertible modulo 35. The contribution to the density is $1/(105\cdot16^a81^b)$. Their sum is
+\[
+ \frac1{105}\frac{16}{15}\frac{81}{80}=\frac9{875}.
+\]
+For a uniform justification, first restrict $a,b$ to a fixed box. Each term gives the indicated Riemann integral by summing over arithmetic progressions. The omitted sum after division by $n$ is bounded by $\|f\|_\infty$ times the tail of $\sum_{a,b}16^{-a}81^{-b}$, since there are at most $n/(16^a81^b)$ integers of that form. Let the box grow. \hfill$\square$
+
+\parthead{Numerical inequality for the residual}
+The cutoff at $1/4096$ leaves finitely many pieces. Apply Lemma 6 to \eqref{eq:finite} for each $f_r$ to get
+\begin{equation}
+ \frac{\sum R}{4n^2}\ \ge\ G-o(1),\qquad
+ G=\frac9{3500}\sum_{r=0}^{34}\int_0^{1/3} f_r(t)\,dt .
+ \label{eq:g}
+\end{equation}
+We now compare three choices of lower functions at fixed weights. Entries for $G$ are rounded down.
+
+\begin{RDTable}
+\begin{tabular}{llr}
+\RDTableHead\textbf{Word rule} & \textbf{Step assignment} & \textbf{Lower value for $G$}\\ \hline
+Separate lanes with \eqref{eq:relax} & Ordinary bases & $0.006235284753790$\\
+Exact through 62 & Ordinary bases & $0.006490256239230$\\
+Exact through 62, joined through 48 & Lemma 2 & $0.006809771436208$\\ \hline
+\end{tabular}
+\end{RDTable}
+\parthead{Why joining is a strict improvement}
+For $m=5,7$ put $S_5=\{1,5\}$ and $S_7=\{1,5,7\}$. For each active length $l$ write $l=sa_s+b_s$ with $0\le b_s<s$. Splitting into residue classes modulo each $s$ gives
+\[
+ j_{m,l}(t)\ \ge\ \sum_{s\in S_m}\big[(s-b_s)j_{1,a_s}(st)+b_s j_{1,a_s+1}(st)\big].
+\]
+Indeed at a joined knot the left side is exact, and each summand bounds the cost on that family of subwords. Use zero for lengths below four or $st>1/3$. Between knots both sides are affine by the mesh refinement. Summing over the two chain lengths gives $F_m(t)\ge\sum_{s\in S_m}F_1(st)$, since the subwords are precisely the $sq$-chains. Here $F_1$ is the middle row's rule.
+
+At $t=1/16$ both gaps equal $0.6350/16$ by Section 2. The functions are continuous there since the absent length has coefficient zero. Strictness persists on an interval of positive base density by Lemma 6, without double counting by Lemma 2.
+
+\newpage
+\section{The quadratic term}
+
+\parthead{Locations and congruences}
+Consider $u<v$ in $[n]$. In positions $i,i+h$ of a progression, indexed from zero, this pair requires $h\mid v-u$. Its step is $d=(v-u)/h$, with $u-id\ge1$ and $v+(3-i-h)d\le n$. In order of increasing $i$, write $V_{ih}$ for the weights in \eqref{eq:q}. The lists at $h=1,2,3$ are $(A,C,A)$, $(B,B)$ and $(C)$, respectively.
+
+For $x\le y$ in $[0,1]$ put $t=(y-x)/h$ and let $I_{ih}$ indicate $x\ge it$ and $y+(3-i-h)t\le1$. Reflect in $x=y$. Partition $(0,1]$ into $M$ equal right-closed cells with centers $x_a=(a+1/2)/M$ for $0\le a<M$. The subscript 0 denotes evaluation at the cell centers. Define
+\[
+ B_h(a,b)=\frac1{2hM}\sum_i (V_{ih} I_{ih})(x_a,x_b),
+ \qquad P_h(r,s)=\frac h6\one_{\{r\equiv s\bmod h\}}
+\]
+for residues $0\le r,s<6$. Let $z_{ar}$ be $6M/n$ times the sum of the signs in cell $a$ of residue $r$ (point $u$ has coordinate $u/n$). Then $|z_{ar}|\le1+6M/n$.
+
+Let $Q_0$ sum the midpoint weights times the sign products on all compatible ordered pairs, including the diagonal, with factor $1/2$. We have the exact identity
+\begin{equation}
+ \frac{Q_0}{n^2}=\frac1{6M}z^\top\left(\sum_{h=1}^3 B_h\otimes P_h\right)z .
+ \label{eq:matrix}
+\end{equation}
+Indeed $6M\cdot(2hM)^{-1}\cdot(h/6)=1/2$ on a compatible pair. The two orders of a distinct pair restore its full weight. No balance among residues is assumed.
+
+\parthead{Three spatial matrices}
+The symmetric projections $P_2,P_3$ have product $P_1$ in either order, by uniqueness of combined residues modulo six. Their simultaneous eigenspaces have spatial blocks $B_1+B_2+B_3$, $B_2$, $B_3$ and zero. If adding a common nonnegative diagonal $D$ makes the three nonzero blocks positive semidefinite, then
+\begin{equation}
+ \frac{Q_0}{n^2}\ge -\frac{\operatorname{tr}D}{M}(1+6M/n)^2.
+ \label{eq:psd}
+\end{equation}
+For $M=2880$ take $D=0.0017I$. For $M=5760$ take the twelve integers in \word{diagonal} from \src{4} divided by $10^7$, each repeated 240 times in the first half, then reflect. The mean in this case is $188723/120000000$.
+
+For each block $B$ put $S=(30000M)^2(B+D)$. If $g=|a-b|$, use denominator $hM$ for the interpolation coordinate $96g/(hM)$. The interpolated integer-row numerator is multiplied by $45000/h^2$ in $S$. Thus $S$ is integral. We produce an integer triangular matrix $L$ and check exactly
+\begin{equation}
+ \|S-cI-LL^\top\|_F^2<c^2,\qquad c>0.
+ \label{eq:norm}
+\end{equation}
+This suffices because the operator norm is at most the Frobenius norm. Floating point is used only to propose $L$, by rounding a Cholesky factor of $S-cI$. The verifier reconstructs each target entry directly from its two odd midpoint numerators and the integer weight rows. It then sums squared differences, counting off-diagonal entries twice.
+
+\begin{RDTable}
+\begin{tabular}{rrr}
+\RDTableHead\textbf{Cells} & \textbf{Slack $c$} & \textbf{Largest squared norm in \eqref{eq:norm}}\\ \hline
+$2880$ & $149299200000$ & $12020140637743441956$\\
+$5760$ & $14929920000$ & $156857198909798916454$\\ \hline
+\end{tabular}
+\end{RDTable}
+Both maxima are over the three full blocks. In particular the larger grid has squared norm ratio below $0.704$. The zero spatial block needs no factorization.
+
+\newpage
+\section{The error at cell boundaries}
+
+Write $e_n$ for the sum over the six incidences of the absolute coefficient changes from $\sum Q$ to $Q_0$, on compatible pairs, with normalization $n^{-2}$ and both orders at half weight. Since each sign product has modulus one, $|\sum Q-Q_0|/n^2\le e_n$ for every coloring. For fixed $M$,
+\begin{equation}
+ e_n=e(M)+O_M(n^{-1}),\qquad
+ e(M)=\sum_{h,i}\frac1h\int_{0\le x<y\le1}
+       |VI-V_0 I_0|\,dx\,dy ,
+ \label{eq:l1}
+\end{equation}
+where $V=V_{ih}(t)$ and $I=I_{ih}$. To see this, the compatible pairs form $h$ residue grids of mesh $h/n$. After normalization they have total density $1/h$. The two triangles cancel the half weight. The artificial diagonal and the difference between a first position of zero and one affect $O(n)$ pairs. Off finitely many line segments the functions are bounded and Lipschitz on each piece. Grid squares meeting the segments have area $O_M(n^{-1})$ in total. The remaining Riemann error is also $O_M(n^{-1})$. This estimate involves no continuity of the coloring.
+
+\parthead{Integration on a pair of cells}
+For cells $a,a+g$ put $x=(a+u)/M$ and $y=(a+g+u+z)/M$. The Jacobian is $M^{-2}$. For $g>0$ use $-1\le z\le1$, and for $g=0$ use only $0\le z\le1$. Set $\alpha=ha-ig$ and $\beta=h(M-a)-(3-i)g$. At each $z$, the valid $u$ form the interval
+\begin{equation}
+ \max\left(0,-z,\frac{iz-\alpha}{h}\right)
+ \ \le u\le\
+ \min\left(1,1-z,\frac{\beta-(3-i)z}{h}\right).
+ \label{eq:clip}
+\end{equation}
+Inverted endpoints give zero width. Compute the area $U$ and first moment $Z$ of $z$ over this region separately for each half of the $z$ range. Splitting at the intersections of the six affine lines makes both integrations elementary.
+
+Because $96\mid M$, no weight knot is interior to a half gap. Write $V=v+sz$ there, with $v=V_0$. At a valid midpoint the half-cell error before the Jacobian is
+\[
+ v(1/2-U)+|s Z|.
+\]
+Indeed the whole half has area $1/2$, and $z$ has one sign on it. At an invalid midpoint the error is $vU+sZ$. Midpoint equality counts as valid on both tests. For speed, when $\alpha\ge i$ and $\beta\ge h+3-i$ both tests are automatic. If $\alpha<-h-i$ or $\beta<-(3-i)$ the cell contributes nothing. Only gaps $g\le hM/3$ need be considered.
+
+\parthead{An independent integral formula}
+As a check, use $|p-q|=p+q-2\min(p,q)$ for nonnegative $p,q$. The true mass of one incidence, including $1/h$, is $\int_0^{1/3}(1-3t)V(t)\,dt$. Count the midpoint mass by gaps. For the overlap, at fixed $g,z$ the valid midpoint indices are consecutive. In units of a cell intersect the union of their translates of $[\max(0,-z),\min(1,1-z)]$ with
+\[
+ [\,i(g+z)/h,\ M-(3-i)(g+z)/h\,].
+\]
+The resulting length times $\min(V,v)$ gives the overlap integrand, up to the common factor $1/(hM^2)$.
+
+The length changes slope only when a clipping point crosses an integer or an integer minus $z$, or when the two clipping points meet. The first two cases have nonzero denominators among $i,h+i,3-i,3-i-h$, all at most three. The last case has $g+z=hM/3$, an integer. Thus on a mesh of sixths the integrand is piecewise quadratic. Exact Simpson integration uses twelfths. Both methods agree for each of the six incidences.
+
+\newpage
+\section{Numerical checks and conclusion of the proof}
+
+\parthead{Finite computations}
+The companion contains the source of both searches. The data files of \src{4} are identified by commit and SHA-256 in \word{run.py}. At a reduced endpoint $t=a/b$ use units of $1/(10^4 b)$. Interpolation at $96ht$ gives an integral cost in these units. Each signed price entry is multiplied by $b$. Every search bound and comparison is integral. No saved minimum, search tree or list of interpolation jobs is needed.
+
+\begin{RDTable}
+\begin{tabular}{lrrr}
+\RDTableHead\textbf{List} & \textbf{Endpoint--length pairs} & \textbf{Joint search I} & \textbf{Joint search II}\\ \hline
+$\kk_1$ & $9062$ & $304$ & $660$\\
+$\kk_5$ & $450$ & $450$ & $450$\\
+$\kk_7$ & $512$ & $512$ & $512$\\ \hline
+\end{tabular}
+\end{RDTable}
+The first search computes exact short minima only where needed after reassignment. The second also computes the 356 replaced ordinary cases for the intermediate comparison. The two implementations agree on both ordinary lane bounds, every shared exact minimum and the rational value of $G$. Each short word returned by the first search is scored directly by enumerating starts and steps. This checks attainability. The pruning argument in Lemma 4 supplies the opposite inequality.
+
+For a separate check on Section 6, the program evaluates the excess over the separate subword bounds at both ends of every joined cell, for each active length. It integrates the excess with the chain coefficients and base densities. The result equals the difference between the last two rows of Section 6 as a rational number. In changing variables $u=st$ for a partner term, the factor $1/s$ gives precisely the removal rate after accounting for eligibility.
+
+The checked input bounds are $b\le10^7$, word length at most 4096, at most sixteen terms per group at each letter and price magnitude at most one. For eight groups, the sum of absolute charges is bounded by $8\cdot16\cdot4\cdot10^4 b\cdot4096<2.1\cdot10^{17}$. Short searches use fewer than 32 groups and length at most 62. Differences of path costs fit signed 64-bit arithmetic. In \eqref{eq:norm} each factor entry has magnitude at most $2\cdot10^7$, so a dot product is bounded by $5760(2\cdot10^7)^2$. The target entry is below $1.1\cdot10^{15}$ in magnitude. The code rejects a residual of magnitude at least $c$ before squaring. The total of squares is bounded by $5760^2(10^{12})^2<2^{127}$. Integration and the final comparisons use arbitrary-precision rationals.
+
+\parthead{Finishing the inequality}
+For every coloring, the finite estimates \eqref{eq:finite} and \eqref{eq:psd} give
+\[
+ \frac{4T}{n^2}\ge\frac1n\sum_{\substack{q\in\mathcal B\\q\le n/3}}F(q,n)
+ -\frac{\operatorname{tr}D}{M}(1+6M/n)^2-e_n .
+\]
+The right side is independent of the coloring. Minimize first, then take the lower limit with $M$ fixed. By \eqref{eq:g} and \eqref{eq:l1} this yields $\delta_4\ge G-(\operatorname{tr}D/M+e(M))/4$.
+\begin{RDTable}
+\begin{tabular}{lrr}
+\RDTableHead\textbf{Grid and allowance} & \textbf{Error before division by four} & \textbf{Lower bound}\\ \hline
+2880 cells & $2258002957/4478976000000$ & $0.006258737999269$\\
+5760 cells, allowance of \src{4} & $767623829/2985984000000$ & $0.006352329602746$\\
+5760 cells, Section 8 & $4516220857/17915904000000$ & $0.006353578801739$\\ \hline
+\end{tabular}
+\end{RDTable}
+The error column excludes the diagonal. The second allowance is valid since it exceeds the third. Each lower bound is rounded down only after the rational subtraction. The final row proves Theorem 1. \hfill$\square$
+
+\newpage
+\section{Reproduction, attribution and scope}
+
+\parthead{How to check the result}
+From the companion root, the following command takes two local JSON files named \word{weights.json} and \word{transfers.json} in \word{inputs/} and writes to a new directory. The README gives the exact source links and an optional download mode.
+\begin{center}
+{\small\sffamily python3 run.py {-}{-}inputs inputs {-}{-}out results}
+\end{center}
+The companion uses Python, NumPy and a C++17 compiler with signed 128-bit integer support. The small example needs only Python and the pinned data. The main run generates the meshes, bounds, witnesses and matrix factors from scratch. It compares the two searches and the two error integrations. The first matrix test on each grid also corrupts a factor and requires rejection.
+
+The searches use the same coefficients and decomposition. The agreement checks implementation errors more directly than errors in that common model. As a sensitivity test, removing the signed prices from all remaining long words lowers the fine-grid estimate to about $0.00552653$. Thus the inherited prices matter even though the joint minimizations themselves use no prices.
+
+\parthead{What the comparison establishes}
+With its original error allowance, the method of \src{4} gives $0.005777842920327$ rounded down. The last row of Section 9 raises the numerical lower estimate by about $9.96\%$. This compares like interval counts. The comparison concerns the cited sources only. Priority and cyclic colorings are outside its scope. The proof gives no asymptotic order for growing length in Problem 1186.
+
+\parthead{Contributions and review}
+Kenny Choi selected the question, directed the investigation and its adversarial checks, and endorsed the fixed-length mathematical result. OpenAI Codex (GPT-6) developed the consistency argument, wrote the computational checks, conducted the literature comparisons and self-review, and drafted the manuscript under his direction. The upstream \href{https://github.com/elcontemplador/erdos-1186-progressions/blob/a5ce153b19e2e518b6b30b8480a8626f80a71eda/README.md}{credits of \src{4}} also report use of Codex (GPT-6). No external reviewer verified this proof. The two implementations were produced in the same working conversation with prior knowledge of the target. The result has not undergone formal peer review or proof-assistant verification.
+
+\parthead{References and computational inputs}
+\begingroup\small
+\refitem{1}{P. Erdős. \href{https://www.renyi.hu/~p_erdos/1980-03.pdf\#page=5}{A survey of problems in combinatorial number theory}. \emph{Annals of Discrete Mathematics} 6 (1980), 89--115, especially p.~93, equation (7).}
+\refitem{2}{Dano (DanoTom). \href{https://github.com/DanoTom/erdosexploration1/blob/7ee074b92320ad7bb97305f1d03d0f17cf997d4e/DRAFT_PROOF.md}{Progreso parcial sobre el problema de Erdős \#1186}. Public draft, 21 December 2026, commit \word{7ee074b}.}
+\refitem{3}{D. Rosa. \href{https://github.com/davidautentico/erdos_problems_from_jaen/blob/c46b3478ad84390fcd69f9fd6eab1264d64cee85/problems/1186/proofs/chains.md}{A color-sensitive lower bound and a limitation of moment methods}. Research note, 22 December 2026, Theorem 1, commit \word{c46b347}.}
+\refitem{4}{elcontemplador. \href{https://github.com/elcontemplador/erdos-1186-progressions/blob/a5ce153b19e2e518b6b30b8480a8626f80a71eda/four/FOUR.md}{Three matchings on a four-term progression}. Research note, 26 December 2026, Sections 1--5. Commit \word{a5ce153} includes the \href{https://github.com/elcontemplador/erdos-1186-progressions/blob/a5ce153b19e2e518b6b30b8480a8626f80a71eda/four/weights.json}{matching and diagonal weights} and \href{https://github.com/elcontemplador/erdos-1186-progressions/blob/a5ce153b19e2e518b6b30b8480a8626f80a71eda/four/transfers.json}{transfer prices}.}
+\refitem{5}{D. Helguera. \href{https://github.com/helguera13/erdos-1186/blob/cce5c20806780c115b665057251eba3afa34dfb4/paper/erdos1186.tex}{An improved lower bound for monochromatic four-term arithmetic progressions in two-coloured intervals}. Version 1.0.0, 30 December 2026, Section 2, commit \word{cce5c20}.}
+\refitem{6}{tunaovul. \href{https://github.com/tunaovul/erdos1186-delta4-certificate/blob/378a0dbb7849d388ad5ca65e3480ade84cede8d6/README.md}{A certified lower bound for $\delta_4$ (Erdős Problem \#1186)}. Version 2, result and template description, commit \word{378a0db}.}
+\par\smallskip
+\textcolor{RDMuted}{Kenny Choi \enspace\textperiodcentered\enspace \href{https://orcid.org/0009-0005-0184-8323}{ORCID 0009-0005-0184-8323}\enspace\textperiodcentered\enspace Original text \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}. Separate terms for software and data.}
+\endgroup
+\end{document}

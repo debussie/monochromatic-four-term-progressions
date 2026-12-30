@@ -1,0 +1,20 @@
+cff-version: "1.2.0"
+message: "Please cite the accompanying Preprint v1.0 for the mathematical result."
+type: software
+title: "Computational companion to A lower bound for monochromatic four-term progressions in two-colored intervals"
+version: "1.0"
+authors:
+  - family-names: Choi
+    given-names: Kenny
+    orcid: "https://orcid.org/0009-0005-0184-8323"
+license: MIT
+preferred-citation:
+  type: unpublished
+  doi: "10.5281/zenodo.25790553"
+  title: "A lower bound for monochromatic four-term progressions in two-colored intervals"
+  version: "1.0"
+  authors:
+    - family-names: Choi
+      given-names: Kenny
+      orcid: "https://orcid.org/0009-0005-0184-8323"
+  license: CC-BY-4.0

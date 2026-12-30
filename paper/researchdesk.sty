@@ -1,0 +1,122 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{researchdesk}[2026/12/28 v1.0 Research Desk independent preprints]
+% For an 11pt article. Use XeLaTeX or Tectonic. Load hyperref last.
+\RequirePackage[a4paper,top=19mm,bottom=19mm,left=20mm,right=20mm,
+  headheight=13pt,headsep=16pt,footskip=30pt]{geometry}
+\RequirePackage{xcolor}
+\RequirePackage{colortbl}
+\RequirePackage{titlesec}
+\RequirePackage{lastpage}
+\RequirePackage[no-math]{fontspec}
+\definecolor{RDInk}{HTML}{15222C}
+\definecolor{RDNavy}{HTML}{143549}
+\definecolor{RDRule}{HTML}{196266}
+\definecolor{RDTeal}{HTML}{14575B}
+\definecolor{RDByline}{HTML}{17575C}
+\definecolor{RDTint}{HTML}{EDF5F3}
+\definecolor{RDLink}{HTML}{09585D}
+\definecolor{RDMuted}{HTML}{4E5C67}
+\definecolor{RDTable}{HTML}{E8F1F1}
+\definecolor{RDGrid}{HTML}{AABBBE}
+\definecolor{RDHeader}{HTML}{236568}
+\definecolor{RDFooter}{HTML}{36676C}
+
+% Use local fonts when present. Preserve the document's mathematical fonts.
+\IfFontExistsTF{STIX Two Text}{%
+  \IfFontExistsTF{Georgia}{%
+    \setmainfont[BoldFont={Georgia Bold},BoldItalicFont={Georgia Bold Italic},
+      BoldFeatures={Scale=.94},BoldItalicFeatures={Scale=.94}]{STIX Two Text}%
+  }{\setmainfont{STIX Two Text}}%
+}{}
+\IfFontExistsTF{Helvetica}{\setsansfont{Helvetica}}{}
+\IfFontExistsTF{Georgia}{\newfontfamily\rd@display{Georgia}}{\newcommand\rd@display{\rmfamily}}
+\AtBeginDocument{%
+  \color{RDInk}%
+  \@ifpackageloaded{hyperref}{%
+    \hypersetup{colorlinks=true,linkcolor=RDLink,urlcolor=RDLink,citecolor=RDLink}%
+    \def\rd@pages{\pageref*{LastPage}}%
+  }{\def\rd@pages{\pageref{LastPage}}}%
+}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.25pt plus .8pt minus .5pt}
+\setlength{\emergencystretch}{1.6em}
+\linespread{1.025}
+\raggedbottom
+\widowpenalty=6000
+\clubpenalty=6000
+\displaywidowpenalty=6000
+
+% Plain text for short running heads. Never guess a date or version.
+\date{}
+\def\rd@kind{Preprint}
+\def\rd@version{}
+\def\rd@short{}
+\def\rd@author{\@author}
+\def\rd@note{}
+\newcommand{\RDKind}[1]{\def\rd@kind{#1}}
+\newcommand{\RDVersion}[1]{\def\rd@version{#1}}
+\newcommand{\RDShortTitle}[1]{\def\rd@short{#1}}
+\newcommand{\RDShortAuthor}[1]{\def\rd@author{#1}}
+\newcommand{\RDBylineNote}[1]{\def\rd@note{#1}}
+\def\rd@sep{\enspace\textperiodcentered\enspace}
+\def\rd@foot{%
+  \sffamily\fontsize{8}{10}\selectfont\color{RDFooter}%
+  \MakeUppercase{\rd@kind}\ifx\rd@version\@empty\else\enspace/\enspace\MakeUppercase{\rd@version}\fi
+  \hfil\color{RDMuted}\fontsize{8.5}{10}\selectfont\thepage\, / \,\rd@pages}
+\def\ps@rdopening{%
+  \let\@oddhead\@empty\let\@evenhead\@empty
+  \let\@oddfoot\rd@foot\let\@evenfoot\rd@foot}
+\def\ps@rdpaper{%
+  \ps@rdopening
+  \def\@oddhead{\sffamily\bfseries\fontsize{8}{10}\selectfont\color{RDHeader}%
+    \MakeUppercase{\rd@author}\hfil
+    \normalfont\rd@display\itshape\fontsize{9.2}{11}\selectfont\color{RDMuted}\rd@short}%
+  \let\@evenhead\@oddhead}
+\pagestyle{rdpaper}
+\renewcommand{\maketitle}{%
+  \thispagestyle{rdopening}%
+  \begingroup\setlength{\parskip}{0pt}%
+    {\raggedright\rd@display\bfseries\fontsize{19.6bp}{22.15bp}\selectfont
+      \color{RDNavy}\@title\par}%
+    \vspace{9pt}%
+    {\raggedright\sffamily\fontsize{10bp}{13.5bp}\selectfont\color{RDByline}%
+      \@author\rd@sep\rd@kind\ifx\rd@version\@empty\else\space\rd@version\fi
+      \ifx\@date\@empty\else\rd@sep\@date\fi
+      \ifx\rd@note\@empty\else\rd@sep\rd@note\fi\par}%
+  \endgroup\par\nobreak\addvspace{8pt}}
+
+% Short, unsplit panels only. Keep long results, proofs and figures in flow.
+\newsavebox{\rd@box}
+\newenvironment{RDHighlight}{%
+  \par\addvspace{5pt}\begingroup
+  \setlength{\fboxsep}{0pt}%
+  \begin{lrbox}{\rd@box}%
+    \begin{minipage}{\dimexpr\linewidth-2.4bp-24bp\relax}%
+      \setlength{\parskip}{3.5pt}\color{RDInk}\vspace*{8pt}\ignorespaces
+}{%
+      \par\vspace*{10pt}%
+    \end{minipage}%
+  \end{lrbox}%
+  \noindent\colorbox{RDRule}{\hspace*{2.4bp}%
+    \colorbox{RDTint}{\hspace*{12bp}\usebox{\rd@box}\hspace*{12bp}}}%
+  \par\endgroup\addvspace{5pt}\ignorespacesafterend}
+\renewenvironment{abstract}{%
+  \begin{RDHighlight}{\rd@display\bfseries\fontsize{10.3bp}{13bp}\selectfont
+    \abstractname.}\enspace\ignorespaces
+}{\end{RDHighlight}}
+
+\titleformat{\section}[block]
+  {\normalfont\sffamily\bfseries\fontsize{14.8bp}{17.2bp}\selectfont\color{RDNavy}%
+    \titleline{\color{RDRule}\titlerule[1.2pt]}\vspace{7pt}}
+  {\thesection}{.55em}{}
+\titleformat{\subsection}[hang]
+  {\normalfont\rd@display\bfseries\fontsize{12.2bp}{14bp}\selectfont\color{RDTeal}}
+  {\thesubsection}{.5em}{}
+\titlespacing*{\section}{0pt}{11pt plus 2pt minus 1pt}{3pt}
+\titlespacing*{\subsection}{0pt}{7pt plus 1pt minus 1pt}{1pt}
+\newcommand{\RDTableHead}{\rowcolor{RDTable}}
+\newenvironment{RDTable}{%
+  \par\addvspace{4pt}\begingroup\centering\small\arrayrulecolor{RDGrid}%
+  \renewcommand{\arraystretch}{1.35}\ignorespaces
+}{\par\arrayrulecolor{RDInk}\endgroup\addvspace{5pt}}
+\endinput
